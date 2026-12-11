@@ -41,7 +41,7 @@ Class `LocalPipelineRunner` in submodule `simaticai.testing.pipeline_runner` can
 The local pipeline runner performs the simulation of the server environment as follows.
 
 1. It unpacks the pipeline components into a test folder, similar to how it would happen on the inference server.
-2. It creates for each component an own Python virtual environment.
+2. It creates for each component its own Python virtual environment.
 3. It installs required Python packages from the wheels if provided in the package or from `pypi.org`.
 4. It installs a mock of the `log_module` (see [Mocking the logger of AI Inference Server](17-mock-inference-server-logging.md))
 5. It updates pipeline parameters if applicable
@@ -100,7 +100,7 @@ For a complete code example that shows how to feed a pipeline with an input line
 ## Restrictions of local pipeline execution
 
 The local runner works with batches of input data and processes the whole input batch component by component. In other words, given a sequence
-of pipeline inputs, the entire sequence is first processed by the first components, and only then is the output of the first component processed
+of pipeline inputs, the entire sequence is first processed by the first component, and only then is the output of the first component processed
 by the second component. This is different from the runtime environment on AI Inference Server, where the components in the pipeline potentially
 start consuming input as soon as the preceding component has produced output.
 

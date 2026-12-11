@@ -6,7 +6,7 @@
 --extra-index-url https://pypi.org/simple
 
 # Direct dependencies
-simaticai==2.9.0
+simaticai==2.10.0
 matplotlib==3.10.3
 ultralytics==8.3.169
 
@@ -15,7 +15,7 @@ attrs==26.1.0
 certifi==2026.2.25
 charset-normalizer==3.4.7
 flatbuffers==25.12.19
-idna==3.11
+idna==3.19
 joblib==1.5.3
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
@@ -38,7 +38,7 @@ setuptools==80.10.2
 sympy==1.14.0
 tomli==2.4.1
 typing-extensions==4.15.0
-urllib3==2.6.3
+urllib3==2.7.0
 wheel==0.46.3
 
 # Transitive dependencies from ultralytics
@@ -53,7 +53,7 @@ markupsafe==3.0.2
 networkx==3.5
 opencv-python==4.13.0.92
 pandas==2.3.1
-Pillow==12.2.0
+Pillow==12.3.0
 psutil==7.0.0
 py-cpuinfo==9.0.0
 pyparsing==3.2.3
@@ -61,8 +61,8 @@ python-dateutil==2.9.0.post0
 pytz==2025.2
 scipy==1.16.1
 six==1.17.0
-torch==2.9.1+cpu
-torchvision==0.24.1+cpu
+torch==2.10.0+cpu
+torchvision==0.25.0+cpu
 tqdm==4.67.1
 tzdata==2025.2
 ultralytics-thop==2.0.15

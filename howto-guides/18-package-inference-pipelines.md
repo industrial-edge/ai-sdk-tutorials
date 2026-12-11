@@ -78,7 +78,7 @@ such as:
 - You want to exploit parallelism between components without implementing multithreading.
 - You want to modularize and build your pipeline from a pool of component variants, which you can combine flexibly.
 
-The AI SDK allows you to create pipeline components implemented in Python and composing linear pipelines of one or multiple of such components.
+The AI SDK allows you to create pipeline components implemented in Python and compose linear pipelines of one or multiple of such components.
 The API is designed to anticipate future possible types of components that might be based on a different technology than Python, e.g. ONNX or
 native TensorFlow Serving. However, currently only Python is supported.
 
@@ -94,7 +94,7 @@ The workflow of creating an inference pipeline package is the following:
 
 Implementing an inference pipeline component in Python is a comprehensive topic in itself and is described in full detail in the [How to define components](01-define-components.md) guide. Here, we will only provide an overview.
 
-A component is made up files and metadata. Files include
+A component is made up of files and metadata. Files include
 
 - Python scripts and
 - trained models.
@@ -129,7 +129,7 @@ Please take into account the following limitations:
 
 - The AI SDK allows you to choose a required Python version that is supported by different versions of AI Inference Server.
   Please make sure that you choose a Python version that is supported by the version installed on your target Industrial Edge device.
-  At the time of writing, this is Python version 3.12.
+  At the time of writing, this is Python version 3.13.
 - The required Python packages must be either a precompiled wheel for the target platform, or they can be in a pure Python source distribution format. The AI Inference server does not support compiling packages that contain sources in other languages like Rust or C++.
 - You can add other Python repositories by putting the line `--extra-index-url=my.repo.example.com` into the requirements.txt and adding it to the component.
 - The required Python packages must be either downloadable or must be present on the file system during the building of the edge configuration package. In the latter case they must be added to the component with `component.add_python_packages("path/to/example-1.0.whl")`.
@@ -152,6 +152,8 @@ attempt to auto-wire the components passed as a list,
 - connecting inputs and outputs of subsequent components if the variable name matches and
 - connecting the last component to the pipeline output.
 
+You can also define wiring using the `add_wiring()` function. AI SDK allows multiple components' output variable to feed one component input, however multiple outputs of the same component cannot be wired to the same input variable of a subsequent component.
+
 Some components may require special variable types, e.g. the GPU component must receive its inputs in a specific format, and it will produce the output in a specific format too.
 Please refer to [Guideline for writing runtime components](writing_components.md) for variable type handling.
 In the general case, we recommend that you pass data from one component to the other in a single variable of type `String`, serializing and deserializing whatever data you have through a string.
@@ -165,7 +167,7 @@ Concerning pipeline input and output using different data types and defining cus
 - [How to use variable types](03-use-variable-types.md)
 - [How to add custom metrics](07-add-custom-metrics.md)
 
-which explains both how input and output data is passed between AI Inference Server and your entrypoint and explains special considerations
+These guides explains how input and output data are passed between AI Inference Server and your entrypoint and describe special considerations
 that apply for a continuous stream of time series data or for bulk data.
 
 No matter if you created the pipeline with a single constructor call or using low-level methods, you have to export it as a last step.
@@ -176,7 +178,7 @@ Additional information about package versioning can be found in the [How to vers
 
 ## Best practices for packaging
 
-Given AI Inference Server has certain limitation in place, there are a number of things to consider when creating inference pipelines.
+Given AI Inference Server has certain limitations in place, there are a number of things to consider when creating inference pipelines.
 
 ### Package size
 
@@ -188,4 +190,4 @@ Given AI Inference Server has certain limitation in place, there are a number of
 ### Error proneness
 
 - Use only relative paths to files inside the model.​
-- Make sure that you only use packages that are matching the target platform, and (in case of source only packages) contain only Python code. Any other package might prevent the edge package to be executed on AI Inference Server.
+- Make sure that you only use packages that are matching the target platform, and (in case of source only packages) contain only Python code. Any other package might prevent the edge package from being executed on AI Inference Server.

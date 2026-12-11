@@ -6,8 +6,7 @@ SPDX-License-Identifier: MIT
 
 # Parallel Execution and Batch Processing
 
-AI Inference Server provides various options to optimize data processing for Machine Learning Models, particularly when the Pipeline consists of multiple steps. In some cases, one step may execute faster than another, in which case it may be beneficial to run multiple instances of the slower step in parallel or processing batch of data instead of single ones. This can significantly improve the overall performance of the pipeline.
-
+AI Inference Server provides various options to optimize data processing for Machine Learning Models, particularly when the Pipeline consists of multiple steps. In some cases, one step may execute faster than another, in which case it may be beneficial to run multiple instances of the slower step in parallel or process batches of data instead of individual items. This can significantly improve the overall performance of the pipeline.
 
 ## A Visual Use Case example
 
@@ -25,7 +24,7 @@ The execution times of the three steps in the pipeline are typically different, 
 
 By analyzing these statistics, it becomes evident that the overall throughput of the pipeline is determined by the execution time of the slowest step, which has an average duration of 48.828ms. In other words, the maximum throughput of the pipeline is approximately 1 / 48 ms, resulting in a rate of 20 frames per second.
 
-To achieve high throughput in processing a large number of images, we can utilize parallel execution and batch processing techniques. 
+To achieve high throughput in processing a large number of images, we can utilize parallel execution and batch processing techniques.
 
 To process this volume of images efficiently, we have two options:
 
@@ -45,12 +44,14 @@ To configure step 'preprocessing' for parallel execution, you can use the follow
 preprocessing.set_parallel_steps(2)
 ```
 
+When parallelizing GPU-backed steps, avoid initializing GPU models/sessions in global module scope before workers are forked; initialize GPU resources inside the step runtime so each worker gets its own clean GPU context.
+
 Once the step is configured to run in parallel, on the UI of AI Inference Server, the number of the step instances can be modified.
 
 By configuring the 'preprocessing' step with the provided code, the step is able to process twice the amount of images compared to before. This makes the 'classification' step the slowest step and the bottleneck of the pipeline.  
 
 ![Preprocessing in 2 instances](images/parallel_preprocess.png)
-<p align='center'>Execution times running reprocessing step in 2 instances</p>
+<p align='center'>Execution times running preprocessing step in 2 instances</p>
 
 With an execution time of 28 ms for the 'classification' step, the pipeline can process an average of 35 images per second. However, this is still far from the desired throughput of 100 images per second. To achieve this goal, we can utilize batch processing as another optimization technique.
 
@@ -69,7 +70,7 @@ To address this, we can utilize parallel execution as described earlier.
 
 ### Configuring batch processing
 
-Once you have a model which is created for processing batch of images, you can use it in your GPURuntime Component, as usually by creating the appropriate Component and adding the model:
+Once you have a model which is created for processing batch of images, you can use it in your GPURuntime Component, as usual, by creating the appropriate Component and adding the model:
 
 ```python
 # creating the component
@@ -90,6 +91,7 @@ model = onnx.load( model_dir / "model.onnx")
 # printing the info of the model input layer
 print(model.graph.input)  
 ```
+
 The output looks like below and the first dimension of the input layer shows the `batch size` the model is prepared for.  
 
 ```protobuf
@@ -116,7 +118,7 @@ type {
 ]
 ```
 
-The first dimension in this case means the `batch size` is dynamic, as it is set to `-1`. In case this dimension is a positive integer, the model is created for fix amount of images. In case the first dimension does not have `dim_value`, most probably that is also capable to process dynamic size of images, so you must define its `dim_value` the way shown below.
+The first dimension in this case means the `batch size` is dynamic, as it is set to `-1`. In case this dimension is a positive integer, the model is created for fixed number of images. In case the first dimension does not have `dim_value`, most probably that is also capable to process a dynamic batch size of images, so you must define its `dim_value` the way shown below.
 
 ```python
 model.graph.input[0].type.tensor_type.shape.dim[0].dim_value = -1

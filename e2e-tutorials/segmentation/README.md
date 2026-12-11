@@ -7,9 +7,9 @@
 # AI SDK Segmentation Tutorial
 
 This is an AI SDK tutorial intended to create a segmentation pipeline running on AI Inference Server using the Ultralytics python package with a pretrained YOLO segmentation model.
-The project example is designed to explain the workflow of creating a Pipeline Package through the guidance of the interactive IPython Notebooks in the `notebook` folder.
+The project example is designed to explain the workflow of creating a Pipeline Package through the guidance of the interactive IPython Notebooks in the `notebooks` folder.
 
-The main goal of this example is introducing a way to use Ultralytics in such a pipeline. At the time of writing of this tutorial, AI Inference Server does not support opencv-python, one of the dependencies of Ultralytics. However, we can still use Ultralytics on an AI Inference Server, if we can swap opencv-python to opencv-python-headless, a version of OpenCV with no GUI implementation.
+The main goal of this example is introducing a way to use Ultralytics in such a pipeline. At the time of writing of this tutorial, AI Inference Server does not support opencv-python, one of the dependencies of Ultralytics. However, we can still use Ultralytics on an AI Inference Server, if we can replace opencv-python with opencv-python-headless, a version of OpenCV with no GUI implementation.
 
 _Important!_ This feature is only supported on AI SDK 2.6.0 and higher, and AI Inference Server 2.6.0 or higher.
 
@@ -22,9 +22,9 @@ The example demonstrates the stages of deploying a YOLO segmentation model to an
 - Packaging the model into a Pipeline Package
 - Testing the package in local Python environment
 
-_Hint: This readme is available both as HTML and Markdown. The HTML version you can use with any browser, even if you have no software with Markdown rendering capabilities installed. We recommend using the Markdown version if you have a notebook editor, as most of these let you navigate the links to the notebooks of the template directly._
+_Hint: This readme is available both as HTML and Markdown. You can view the HTML version in any browser, even if you have no software with Markdown rendering capabilities installed. We recommend using the Markdown version if you have a notebook editor, as most of these let you navigate the links to the notebooks of the template directly._
 
-# Setup environment for running the notebooks
+# Set up the environment for running the notebooks
 
 We assume that Jupyter Lab or another notebook editor is already installed on your machine.
 
@@ -33,12 +33,12 @@ We recommend that you run the notebooks using the `segmentation` ipython kernel 
 The following commands show how to set up such an environment on Linux.
 If you are using Windows, please find the minor differences in the comments.
 
-You can choose your preferred Python environment manager to create the separated Python environment.
-We show example for `venv`.
+You can choose your preferred Python environment manager to create the separate Python environment.
+We show an example using `venv`.
 
 ```bash
-# via venv assuming Python 3.12 is installed on path {PYTHON_HOME_3.12}
-{PYTHON_HOME_3.12}/bin/python -m venv {ENV_DIR}/segmentation
+# via venv assuming Python 3.13 is installed on path {PYTHON_HOME_3.13}
+{PYTHON_HOME_3.13}/bin/python -m venv {ENV_DIR}/segmentation
 {ENV_DIR}/segmentation/bin/activate  # on Windows, 'activate.bat' can be found in folder 'Scripts' instead of 'bin'
 
 ```
@@ -59,7 +59,7 @@ python -m ipykernel install --user --name segmentation --display-name "(Python) 
 Now the notebooks can be explored and executed in your notebook editor.
 Please make sure that you select the `segmentation` kernel to execute the AI SDK Segmentation notebooks.
 
-### 1. Introducing the Ultralytics YOLO segmentation model.
+### 1. Introducing the Ultralytics YOLO segmentation model
 
 The notebook [10-UltralyticsYoloModel](./notebooks/10-UltralyticsYoloModel.ipynb) explains how you can download and use a pretrained segmentation model using Ultralytics, how to load and run an image on the model, and how to extract and interpret the results.
 

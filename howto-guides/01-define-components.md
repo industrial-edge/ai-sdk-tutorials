@@ -25,11 +25,11 @@ The below example creates a component for a pipeline step to be executed on CPU,
 ```python
 from simaticai import deployment
 # defines basic properties of the pipeline step
-component = deployment.PythonComponent(name='classifier', version='1.0.0', python_version='3.12')
+component = deployment.PythonComponent(name='classifier', version='1.0.0')
 ```
 
 > Note\
-> AI Inference Server supports two versions of Python (3.11 and 3.12). AI SDK can create components for those two target Python environments.
+> AI Inference Server supports two versions of Python (3.12 and 3.13). AI SDK can create components for those two target Python environments. Setting `python_version` is optional, as the default value is always the latest supported version.
 
 ### Defining the entrypoint
 
@@ -52,7 +52,7 @@ See further details in [02-create-entrypoint.md](02-create-entrypoint.md).
 
 ### Defining Inputs and Outputs for the component
 
-While entrypoint is responsible for receiving the inputs and handling outputs of pipeline level, each component could have its own inputs and outputs. These inputs and outputs must be made available either by the `entrypoint` or by a preceeding component.
+While entrypoint is responsible for receiving the inputs and handling outputs of pipeline level, each component could have its own inputs and outputs. These inputs and outputs must be made available either by the `entrypoint` or by a preceding component.
 
 There are dedicated functions defined in AI SDK to add inputs and outputs to a component. These are `add_input()` and `add_output()`.
 
@@ -73,21 +73,21 @@ You can read about adding metrics to your pipeline in [07-add-custom-metrics](07
 
 ## Connecting components
 
-Depending on the pipeline you want to create you might need to use one component's output as the next component's input. To do that, you only have to use the preceeding component's output variable name as the input of the succeeding component. The wiring between such components will be done by AI SDK based on the ipnut/output variable names and types.
+Depending on the pipeline you want to create you might need to use one component's output as the next component's input. To do that, you only have to use the preceding component's output variable name as the input of the succeeding component. The wiring between such components will be done by AI SDK based on the input/output variable names and types.
 
 See below example
 
 ```python
 from simaticai import deployment
 # defines the basic properties of the 2 components
-step1 = deployment.PythonComponent(name='step1', version='1.0.0', python_version='3.12')
-step2 = deployment.PythonComponent(name='step2', version='1.0.0', python_version='3.12')
+step1 = deployment.PythonComponent(name='step1', version='1.0.0', python_version='3.13')
+step2 = deployment.PythonComponent(name='step2', version='1.0.0', python_version='3.13')
 
-# defining input and output variables for the preceeding of component (step1)
+# defining input and output variables for the first component (step1)
 step1.add_input(name='input1', _type='Double')
 step1.add_output(name='output1', _type='Integer')
 
-# defining input and output variables for the preceeding of component (step1)
+# defining input and output variables for the second component (step2)
 step2.add_input(name='output1', _type='Integer')
 step2.add_output(name='output2', _type='Integer')
 
@@ -95,7 +95,7 @@ pipeline = deployment.from_components([step1, step2], "pipeline")
 [...]
 ```
 
-The above example will result in a pipeline with 2 step, where the first component (`step1`) passes `output1` variable as an input for the next component (`step2`).
+The above example will result in a pipeline with two steps, where the first component (`step1`) passes `output1` variable as an input for the next component (`step2`).
 
 ## Examples
 
@@ -106,7 +106,7 @@ The following code shows how to define component settings. The created configura
 ```python
 from simaticai import deployment
 # defines basic properties of the pipeline step
-component = deployment.PythonComponent(name='classifier', version='1.0.0', python_version='3.12')
+component = deployment.PythonComponent(name='classifier', version='1.0.0', python_version='3.13')
 
 # defining input variable of component
 component.add_input(name='input_1', _type='Double')
@@ -136,7 +136,7 @@ entrypoint: entrypoint.py
 version: 1.0.0
 runtime:
     type: python
-    version: 3.12
+    version: 3.13
 inputType:
     - name: input_1
     type: Double
@@ -160,7 +160,7 @@ In this example, the code uses a pre-trained scikit-learn model that is stored i
 component.add_resources('..', 'models/classifier-model.joblib')
 
 # adding python dependency scikit-learn with version==1.0.1
-component.add_dependencies([('scikit-learn', '1.0.1')])
+component.add_dependencies([('scikit-learn', '1.6.0')])
 ```
 
 With this configuration, the AI Inference Server collects data for `input_1` and `input_2`. When the data is available, the server wraps it into a data payload and calls the `process_input()` function in `entrypoint.py`. Once the data is processed and the `class_label` and confidence results are calculated, the function generates a return value.
@@ -172,7 +172,7 @@ The following script creates an image classification pipeline that consists of a
 ```python
 from simaticai import deployment
 # create pipeline component and define basic properties
-component = deployment.PythonComponent(name='inference', version='1.0.0', python_version='3.12')
+component = deployment.PythonComponent(name='inference', version='1.0.0')
 component.add_input('vision_payload', 'String')
 
 # define single input variable
@@ -216,7 +216,7 @@ dataFlowPipeline:
           type: String
         runtime:
 type: python
-    version: '3.12'
+    version: '3.13'
     version: 1.0.0
 pipelineDag:
     - source: Databus.vision_payload

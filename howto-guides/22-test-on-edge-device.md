@@ -129,6 +129,6 @@ These `function` nodes will send the data one line at a time.
 
 ### Executing the test
 
-After the `State Identifier` example is deployed, mapped and running on AI Inference Server, click on the boxes on the left side of the `inject` nodes. This will trigger the `function` nodes to send the data through the flow. There is a `delay` node, where you can configure the message per seconds rate.
+After the `State Identifier` example is deployed, mapped and running on AI Inference Server, click on the boxes on the left side of the `inject` nodes. This will trigger the `function` nodes to send the data through the flow. There is a `delay` node, where you can configure the message rate in messages per second.
 
 Results can be examined on the `Debug messages` tab.

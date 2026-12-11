@@ -10,10 +10,10 @@ SPDX-License-Identifier: MIT
 > In the future only edge package generation will be supported.
 > You can use `pipeline.export('../packages')` to create an edge package directly.
 
-After you create and test your pipeline configuration package, you have to convert it to an edge configuration package before you deploy it to AI Inference Server. To do, you have to
+After you create and test your pipeline configuration package, you have to convert it to an edge configuration package before you deploy it to AI Inference Server. To do this, you have to
 
 1. Use AI SDK to convert the pipeline configuration package created by AI SDK to an edge configuration package.
-2. Deploy the edge configuration package on an Industrial Edge device by uploading it using the AI Inference Server application or use AI Model Manager to deploy packages to multiple AI Inference Server at once.
+2. Deploy the edge configuration package on an Industrial Edge device by uploading it using the AI Inference Server application or use AI Model Manager to deploy packages to multiple AI Inference Server instances at once.
 
 The rationale for the required conversion is that although a pipeline configuration package defines the inputs, outputs and inner working of an inference pipeline entirely, it does not contain all the ingredients that are necessary for executing it in AI Inference Server. To make it complete for deployment on AI Inference Server, the pipeline configuration package has to be converted to an edge configuration package.
 
