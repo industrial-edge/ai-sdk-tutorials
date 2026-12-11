@@ -6,8 +6,8 @@ SPDX-License-Identifier: MIT
 
 # How to return the processing results
 
-If you want to return the results after processing the input data, you must return them in a dictionary. The keys should be the variable names of the component's outputs. In the [handling file resources](05-handle-file-resources.md) howto guide, the `process_data()` function returns a such dictionary.\
-It can be directly returned from process_inputs() as well. The dictionary contains an integer for class_label and a floating-point value that represents the confidence of the prediction.
+If you want to return the results after processing the input data, you must return them in a dictionary. The keys should be the variable names of the component's outputs. In the [handling file resources](05-handle-file-resources.md) howto guide, the `process_data()` function returns such a dictionary.\
+It can be directly returned from process_input() as well. The dictionary contains an integer for class_label and a floating-point value that represents the confidence of the prediction.
 
 If there is no output for a particular call to process_input(), you should return None. As a result, the AI Inference Server does not trigger the next component in the pipeline, or if it is the last component of the pipeline, the pipeline does not emit any output from that component.
 

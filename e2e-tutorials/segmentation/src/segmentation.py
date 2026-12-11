@@ -21,19 +21,27 @@ except:
     logger.setLevel('DEBUG')
 
 model_name = "yolo11n-seg.pt"
-model = YOLO(model_name)
+model = None
 
-try:
-    logger.info(f"Ultralytics version: {ultralytics_version}")
-    logger.info(f"PyTorch version: {torch.__version__}")
-    logger.info(f"Built with CUDA: {torch.version.cuda}")
-    if torch.cuda.is_available():
-        device_names = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
-        logger.info(f"PyTorch GPU reachable: True. Devices: {device_names}")
-    else:
-        logger.info("PyTorch GPU reachable: False. No GPU devices detected.")
-except Exception as ex:
-    logger.warning(f"PyTorch GPU check failed: {ex}")
+
+def _ensure_model_loaded():
+    global model
+    if model is not None:
+        return
+
+    model = YOLO(model_name)
+
+    try:
+        logger.info(f"Ultralytics version: {ultralytics_version}")
+        logger.info(f"PyTorch version: {torch.__version__}")
+        logger.info(f"Built with CUDA: {torch.version.cuda}")
+        if torch.cuda.is_available():
+            device_names = [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]
+            logger.info(f"PyTorch GPU reachable: True. Devices: {device_names}")
+        else:
+            logger.info("PyTorch GPU reachable: False. No GPU devices detected.")
+    except Exception as ex:
+        logger.warning(f"PyTorch GPU check failed: {ex}")
 
 def calculate_areas(result):
     areas = []
@@ -54,6 +62,8 @@ def calculate_areas(result):
 
 def process_input(input_payload: dict):
     try:
+        _ensure_model_loaded()
+
         # Load the image from the input payload
         image_set = ImageSet.from_dict(input_payload.get("vision_payload", {}))
         image = image_set.get_image_rgb()

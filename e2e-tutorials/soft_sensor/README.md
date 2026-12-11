@@ -8,23 +8,22 @@ The project example is designed to be extracted into a folder and the example no
 
 ## Use case
 
-The diagram below represents a producing workflow of a liquid mixture, which has two components, `liquid A` and `liquid B`, with given temperatures and dosing rates, `temparature A/B` and `valve position A/B`.  
-These have effect on the final feature of the mixture, let's assume this is the `pH value` of the liquid C.
+The diagram below shows a workflow for producing a liquid mixture, which has two components, `liquid A` and `liquid B`, with given temperatures and dosing rates, `temperature A/B` and `valve position A/B`.  
+These affect the final property of the mixture, which we assume is the `pH value` of the liquid C.
 
 We can measure the temperatures and velocities, but cannot measure the pH value directly.
 
-Our real sensors provides the data on PROFINET IO, in every minute, 60 data points per minute on every tag.
+Our real, physical sensors provide data over PROFINET IO, with 60 data points per minute for each tag.
 
 We are building a Linear Regression model to predict the final pH value of the mixture C, and then calculate the required changes of velocity A and B.
-
 
 ![workflow](./documents/workflow.png)
 
 ## How to create the Pipeline
 
-The example demonstrates the three stages of deploying a model to AI Inference Server, such as
+The example demonstrates the four stages of deploying a model to AI Inference Server, such as
 
-- Creating a model embedded
+- Creating and training a regression model
   - Notebook [10-CreateRegressionModel](./notebooks/10-CreateRegressionModel.ipynb)
 - Implementing inference wrapper for the model
   - Notebook [20-CreateInferenceWrapper](./notebooks/20-CreateInferenceWrapper.ipynb)
@@ -32,4 +31,3 @@ The example demonstrates the three stages of deploying a model to AI Inference S
   - Notebook [30-CreatePipelinePackage](./notebooks/30-CreatePipelinePackage.ipynb)
 - Testing the Edge Configuration Package in local Python environment
   - Notebook [40-TestPipelineLocally](./notebooks/40-TestPipelineLocally.ipynb)
-

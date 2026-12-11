@@ -3,18 +3,18 @@
 # SPDX-License-Identifier: MIT
 
 # direct dependencies
-simaticai==2.9.0
+simaticai==2.10.0
 
 matplotlib==3.10.5
 pandas==2.3.1
-scikit-learn==1.5.1
+scikit-learn==1.6.0
 
 # Transitive dependencies from simaticai
 attrs==26.1.0
 certifi==2026.2.25
 charset-normalizer==3.4.7
 flatbuffers==25.12.19
-idna==3.11
+idna==3.19
 joblib==1.5.3
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
@@ -37,7 +37,7 @@ setuptools==80.10.2
 sympy==1.14.0
 tomli==2.4.1
 typing-extensions==4.15.0
-urllib3==2.6.3
+urllib3==2.7.0
 wheel==0.46.3
 
 # Other transitive dependencies
@@ -45,7 +45,7 @@ contourpy==1.3.3
 cycler==0.12.1
 fonttools==4.61.1
 kiwisolver==1.4.9
-Pillow==12.2.0
+Pillow==12.3.0
 pyparsing==3.2.3
 python-dateutil==2.9.0.post0
 pytz==2025.2

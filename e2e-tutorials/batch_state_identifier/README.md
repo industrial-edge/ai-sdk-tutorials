@@ -8,15 +8,15 @@ The project example is designed to be extracted into a folder, renamed to your n
 The example demonstrates how to train, package and test a time series ML pipeline.
 
 **This is a proof of concept variant of State Identifier that works on batches of data instead of continuous signals.** It was derived from
-State Identifier with the intent of having something simpler, with less entry barrier to get it running:
+State Identifier with the intent of having something simpler, with a lower barrier to getting started:
 
 - No need for S7 Connector and wrapping in S7 Data Format.
-- No need for inter-signal alignment.
+- No need for input synchronization or inter-signal alignment.
 - No need for accumulating windows in the inference wrapper.
 - No need for bridging the MQTT Connector to the IE Databus to drive the pipeline from a notebook on a PC.
 
 In this case the data is collected, aggregated and compiled into a json by another service.
-Simply said, we assume that data arrives already in batch, one window per databus input.
+Simply said, we assume that data arrives in batches, with one window per Databus input.
 
 **Please note that the code and the explanations are not fully adapted and cleaned up.** But there is:
 
@@ -66,13 +66,13 @@ The following commands show how to set up such an environment.
 
 ```commandline
 # You can choose your preferred Python environment manager to create the separated Python environment.
-# We show example for `venv`.
+# We show and example using `venv`.
 
-# via venv assuming Python 3.12 is installed on path {PYTHON_HOME_3.12}
-{PYTHON_HOME_3.12}/bin/python -m venv {ENV_DIR}/state_identifier
+# via venv assuming Python 3.13 is installed on path {PYTHON_HOME_3.13}
+{PYTHON_HOME_3.13}/bin/python -m venv {ENV_DIR}/state_identifier
 {ENV_DIR}/state_identifier/Scripts/activate
 
-# Once the environment is created and activated you need to register as an ipykernel.
+# Once the environment is created and activated you need to register the environment as an IPython kernel.
 pip install ipykernel
 python -m ipykernel install --user --name state_identifier --display-name "Python (state_identifier)"
 

@@ -8,7 +8,7 @@ numpy==2.4.4
 pandas==2.3.1
 
 # Model dependencies:
-scikit-learn==1.5.1
+scikit-learn==1.6.0
 
 # Transitive dependencies of pandas:
 pytz==2025.2

@@ -21,8 +21,8 @@ google-pasta==0.2.0
 grpcio==1.74.0
 h5py==3.14.0
 humanfriendly==10.0
-idna==3.10
-keras==3.14.0
+idna==3.19
+keras==3.15.1
 libclang==18.1.1
 markdown==3.8.2
 markdown-it-py==4.0.0
@@ -36,7 +36,7 @@ optree==0.17.0
 packaging==25.0
 protobuf==7.34.1
 pygments==2.20.0
-requests==2.32.5
+requests==2.33.1
 rich==14.1.0
 setuptools==80.9.0
 six==1.17.0
@@ -45,7 +45,7 @@ tensorboard==2.20.0
 tensorboard-data-server==0.7.2
 termcolor==3.1.0
 typing-extensions==4.15.0
-urllib3==2.6.3
+urllib3==2.7.0
 werkzeug==3.1.8
 wheel==0.46.3
 wrapt==1.17.3

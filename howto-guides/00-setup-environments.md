@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2025 Siemens AG
 SPDX-License-Identifier: MIT
 -->
 
-# How to setup environment manager environments
+# How to set up environment manager environments
 
 You can use your preferred Python environment manager to create the Python environment. We show here the commands for Python `venv`, taking project template Image Classification as an example. For other project templates, you have to substitute the name `image_classification` as described in the template's README.
 
@@ -13,7 +13,7 @@ You can use your preferred Python environment manager to create the Python envir
 
 ## Create a Python virtual environment and activate it
 
-This method requires a preinstalled Python 3.12 runtime.
+This method requires a preinstalled Python 3.13 runtime.
 
 ```bash
 python -m venv ~/.venv/image_classification
@@ -35,7 +35,7 @@ pip install jupyterlab
 Download the Image Classification project template. Choose your Downloads folder in your Windows home directory. Unpack the zip files into the `image_classification` folder in your home folder of the virtual Linux machine with the following command.
 
 ```bash
-unzip "~/mnt/c/Users/YOUR USER/Downloads/AI_SDK_Tutorials-2.9.0.zip"
+unzip "~/mnt/c/Users/YOUR USER/Downloads/AI_SDK_Tutorials-2.10.0.zip"
 ```
 
 Next, step into the `image_classification` folder and install the ipykernel package along with the project template's dependencies and with AI SDK. The requirements.txt contains the `simaticai` dependency, which will be downloaded from PyPi.org.
@@ -47,7 +47,7 @@ cd e2e-tutorials/image_classification
 pip install ipykernel -r requirements.txt
 ```
 
-Once the environment is created and activated, you need to register it as an interactive Python kernel so that it becomes available in your notebook editor. This is can be achieved with the following command:
+Once the environment is created and activated, you need to register it as an interactive Python kernel so that it becomes available in your notebook editor. This can be achieved with the following command:
 
 ```bash
 python -m ipykernel install --user --name image_classification --display-name "Python (image_classification)"

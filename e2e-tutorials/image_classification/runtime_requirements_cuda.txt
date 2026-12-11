@@ -4,5 +4,5 @@
 
 protobuf==7.34.1
 tensorflow[and-cuda]==2.21.0
-opencv_python_headless==4.9.0.80
-numpy==1.26.4
+opencv_python_headless==4.13.0.92
+numpy==2.4.4

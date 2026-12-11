@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2025 Siemens AG
 SPDX-License-Identifier: MIT
 -->
 
-# How to setup Windows to run AI SDK
+# How to set up Windows to run AI SDK
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ You will need a 64 bit Windows version to run AI SDK and the notebooks in the te
 
 Before you begin, make sure that you have internet access. If you access the internet through a proxy, e.g. because you are working in a corporate network directly or via VPN, please make sure that you have configured `pip` to use the correct proxy. Setting the environment variables `http_proxy` and `https_proxy` covers both. A detailed explanation about alternative solutions is provided here:
 
-- https://pip.pypa.io/en/stable/user_guide/#using-a-proxy-server
+- <https://pip.pypa.io/en/stable/user_guide/#using-a-proxy-server>
 
 If you have no `USERPROFILE` environment variable set, please set it so that it contains the path to a directory that belongs personally to you. You can check the variable by echoing it on Windows Command Prompt.
 
@@ -22,7 +22,7 @@ echo %USERPROFILE%
 
 ## Setting up WSL2 on Windows
 
-There are multiple solution for running Linux on a virtual machine. We recommend using WSL2 as it is a builtin feature of Windows. This creates a Linux environment that is tightly integrated with Windows, and it is capable of running Python packages that have binary parts compiled only for POSIX type operating systems.
+There are multiple solutions for running Linux on a virtual machine. We recommend using WSL2 as it is a builtin feature of Windows. This creates a Linux environment that is tightly integrated with Windows, and it is capable of running Python packages that have binary parts compiled only for POSIX type operating systems.
 For activating and setting up this feature, please follow the official [Microsoft guideline](https://learn.microsoft.com/en-us/windows/wsl/install-manual).
 At the end of this official guide, you can find instructions on how to download a Linux distribution manually in case the Microsoft Store is not accessible on your computer.
 Alternatively, you can install a distribution directly with `wsl.exe`.
@@ -73,7 +73,7 @@ When the installer finishes, it will ask for a user name and a password. The use
 ### Configuring network proxy
 
 If you access the internet through a proxy, you need to set up the following environment variables inside the virtual environment.
-To make sure every software finds the variables, both upper and lowercase names are needed. In `http_proxy` specify your company proxy's URL, and in `no_proxy` the domains or IP addresses which don't need to go through the proxy server. Consult with your company's IT department which proxy servers can you use. The following command will put these variables with example values into your shell initializer script.
+To make sure every software finds the variables, both upper and lowercase names are needed. In `http_proxy` specify your company proxy's URL, and in `no_proxy` the domains or IP addresses which don't need to go through the proxy server. Consult with your company's IT department which proxy servers you can use. The following command will put these variables with example values into your shell initializer script.
 
 ```bash
 cat >> ~/.bashrc <<'EOF'
@@ -118,7 +118,7 @@ If a command that uses the network, gives the following error, the name servers 
 
 > Temporary failure in name resolution.
 
-This is an example list of name server IP addresses. Consult with your company's IT department which nameservers can you use.
+This is an example list of name server IP addresses. Consult with your company's IT department which nameservers you can use.
 
 ```bash
 NAMESERVERS="555.123.456.100, 555.123.456.101, 8.8.8.8"
@@ -134,7 +134,7 @@ sudo rm -rf /etc/resolv.conf
 sed -E "s/^|, */\nnameserver /g" <<<"${NAMESERVERS}" | sudo tee /etc/resolv.conf
 ```
 
-The script recreates the `/etc/resolv.conf` file, and prints it's content to the screen as well.
+The script recreates the `/etc/resolv.conf` file, and prints its content to the screen as well.
 
 > nameserver 555.123.456.100\
  nameserver 555.123.456.101\
@@ -153,7 +153,7 @@ wsl.exe --shutdown
 
 ### Issue with WSLg
 
-WSLg is an extension of WSL2 which allows to run Linux applications which require a graphical user interface. Every time the WSL subsystem is restarted, it will create a popup with the following message:
+WSLg is an extension of WSL2 which allows you to run Linux applications which require a graphical user interface. Every time the WSL subsystem is restarted, it will create a popup with the following message:
 
 > The identity of the remote computer cannot be verified.\
 > Do you want to connect anyway?
@@ -174,7 +174,7 @@ Sometimes the path of project files can be too long. On Windows by default paths
 
 ### TensorFlow Lite issue
 
-Some of our notebooks suggests to use TFLite instead of the full TensorFlow package. This is a smaller and faster runtime for TensorFlow models. It is possible to use either on AI Inference Server, but less powerful Edge Devices can only run TFLite models.
+Some of our notebooks suggest using TFLite instead of the full TensorFlow package. This is a smaller and faster runtime for TensorFlow models. It is possible to use either on AI Inference Server, but less powerful Edge Devices can only run TFLite models.
 However, if you want to test your model locally, currently there is no official TFLite runtime for Windows.
 You can either use the full TensorFlow package, or you can build your TFLite models in a virtual Linux environment.
 

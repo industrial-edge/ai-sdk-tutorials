@@ -10,11 +10,39 @@ Tutorials for AI Software Development Kit
 
 Known issues:
 
+- AI SDK 2.10.0 Segmentation Tutorial: PyTorch 2.10.0 default wheel (`+cu128`) fails on AI Inference Server due to an upstream cuBLAS mismatch; fix by pinning `--index-url https://download.pytorch.org/whl/cu121` with `torch==2.10.0` in the pipeline's runtime `requirements.txt`.
 - Python 3.8.10 is the final regular bugfix release of Python 3.8 with binary installers. We recommend you to use the most recent bugfix release of Python 3.8 for productive use. You can build it from the sources.
 - The project templates have only been tested on 64-bit platforms. We do not recommend using them on 32-bit platforms.
 - Python Package: Pillow ≤ 9.4.0 - Multiple Vulnerabilities
 - As no TensorFlow Lite 2.7.0 installer was published for Windows systems, you cannot use the local pipeline runner on Windows to execute the TensorFlow Lite based pipeline packages, like the one provided in the Image Classification project template.
 - Rust Crate: flatbuffers ≤ 2.0.0 - Remote Denial of Service Vulnerability - RUSTSEC-2021-0122
+
+# 2.10.0
+
+Added:
+
+- Added a how-to guide for pipeline-level synchronized input delivery.
+- Added pipeline-level synchronized input delivery to the Batch State Identifier and State Identifier end-to-end tutorials.
+
+Changed:
+
+- Enabled parallel execution for GPU-enabled Python pipeline packages.
+
+
+Improvements:
+
+- Updated tutorials to Python 3.13.14
+
+Security upgrades:
+
+- pillow < 12.3.0 - Multiple Vulnerabilities - GHSA-9hw9-ch79-4vh6, GHSA-vjc4-5qp5-m44j, GHSA-pg7v-jwj7-p798 and more - 12.3.0
+- requests < 2.33.0 - Local File Inclusion Vulnerability - GHSA-gc5v-m9x4-r6x2 - 2.33.0
+- torch < 2.10.0 - Remote Code Execution Vulnerability - GHSA-63cw-57p8-fm3p - 2.10.0
+- torchvision == 0.25.0
+- keras ≤ 3.13.2, 3.13.x < 3.15.0 - Multiple Vulnerabilities - CVE-2026-12481, CVE-2026-11816, CVE-2026-12484 - 3.15.1
+- numpy == 1.25 ≤ 2.2 - End of Life (EOL) - 2.4.4
+- idna < 3.15 - Remote Regular Expression Denial of Service Vulnerability - GHSA-65pc-fj4g-8rjx - 3.19
+- urllib3 < 2.7.0 - Multiple Vulnerabilities - GHSA-qccp-gfcp-xxvc, GHSA-mf9v-mfxr-j63j - 2.7.0
 
 # 2.9.0
 
@@ -80,8 +108,8 @@ Fixed issues:
 
 # 2.6.0
 
-From this version we discontinue testing the tutorials on other environments than Pyhon 3.12 for Linux type OS.
-All of represented examples can be tried in other environments, but the best experience only guaranteed the environment above.
+From this version we discontinue testing the tutorials on other environments than Python 3.12 for Linux type OS.
+All of represented examples can be tried in other environments, but the best experience is guaranteed only in the environment described above.
 
 New features:
 
@@ -103,7 +131,7 @@ Fixed issues:
 - keras ≤ 3.7.0 - Remote Path Traversal Vulnerability - CVE-2024-55459
 - PyTorch < 2.6.0 - Remote Code Execution Vulnerability - GHSA-53q9-r3pm-6pq6
 - Google Protocol Buffers (protobuf) - End of Life Notification (EOL)
-- Jinja2 < 3.1.5 - Multiple Local Sandbox Bypass Vulnerabilities - GHSA-q2x7-8rv6-6q7h, GHSA-gmj6-6f8f-6699;Affected
+- Jinja2 < 3.1.5 - Multiple Local Sandbox Bypass Vulnerabilities - GHSA-q2x7-8rv6-6q7h, GHSA-gmj6-6f8f-6699
 
 # 2.3.0
 
@@ -136,7 +164,7 @@ New features:
 Fixed issues:
 
 - Python Package: Pillow ≤ 10.2.0 - Remote Denial of Service Vulnerability - 10.3.0
-- Python Package: cryptography 38.0.0 < 42.0.4 - Local Denial of Service Vulnerability Vulnerability - GHSA-6vqw-3v5j-54x4
+- Python Package: cryptography 38.0.0 < 42.0.4 - Local Denial of Service Vulnerability - GHSA-6vqw-3v5j-54x4
 - Python Package: tqdm 4.4.x < 4.66.3 - Local Arbitrary Code Execution Vulnerability - GHSA-g7vv-2v7x-gj9p
 - Python Package: Werkzeug < 3.0.3 - Remote Code Execution Vulnerability - GHSA-2g68-c3qc-8985
 

@@ -90,7 +90,7 @@ def process_input(data):
             "timestamp": str(timestamp.timestamp()),  # Timestamp provided by the camera
             "width": width,  # image width
             "height": height,  # image height
-            "format": "BayerRG8",  # image format configure
+            "format": "BayerRG8",  # image format
             "metadata": "",  # optional extra information on image
             "image": image_bytes  # image binary with the given 'format'
         }]
@@ -101,4 +101,4 @@ def process_input(data):
     }
 ```
 
-See details in [How to use `ImageSet` format for images.md](14-use-imageset-format-for-images.md)
+See details in [How to use `ImageSet` format for images.md](11-process-images.md)
