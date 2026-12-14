@@ -12,24 +12,24 @@ The example demonstrates the three stages of deploying a model to AI Inference S
 - Packaging the model into an Edge Configuration Package
 - Testing the Edge Configuration Package in local Python environment
 
-The use case itself deals with identifying the operation state of an equipment based on its electrical consumption. The consumption is measured on three phases. These input signals are preprocessed by extracting basic statistical features from time windows. The features are then consumed by a clustering or classification model.
+The use case itself deals with identifying the operating state of a pice of equipment based on its electrical consumption. The consumption is measured on three phases. These input signals are preprocessed by extracting basic statistical features from time windows. The features are then consumed by a clustering or classification model.
 
-_Hint: This readme is available both as HTML and Markdown. The HTML version you can use with any browser, even if you have no software with Markdown rendering capabilities installed. We recommend using the Markdown version if you have a notebook editor, as most of these let you navigate the links to the notebooks of the template directly._
+_Hint: This readme is available both as HTML and Markdown. You can view the HTML version in any browser, even if you have no software with Markdown rendering capabilities installed. We recommend using the Markdown version if you have a notebook editor, as most of these let you navigate the links to the notebooks of the template directly._
 
-# Setup environment for running the notebooks
+# Set up the environment for running the notebooks
 
 We assume that Jupyter Notebooks or Jupyter Lab is already installed on your machine.
 It is recommended that notebooks are run using the `state_identifier` ipython kernel from the `state_identifier` Python environment.
 The following commands show how to set up such an environment on Linux.
 If you are using Windows, please find the minor differences in the comments.
 
-You can choose your preferred Python environment manager to create the separated Python environment.
+You can choose your preferred Python environment manager to create the separate Python environment.
 
-We show example for `venv`.
+We show an example using `venv`.
 
 ```bash
-# via venv assuming Python 3.12 is installed on path {PYTHON_HOME_3.12}
-{PYTHON_HOME_3.12}/bin/python -m venv {ENV_DIR}/state_identifier
+# via venv assuming Python 3.13 is installed on path {PYTHON_HOME_3.13}
+{PYTHON_HOME_3.13}/bin/python -m venv {ENV_DIR}/state_identifier
 {ENV_DIR}/state_identifier/bin/activate  # on Windows, 'activate.bat' can be found in folder 'Scripts' instead of 'bin'
 ```
 
@@ -60,7 +60,7 @@ The notebook [20-CreateInferenceWrapper.ipynb](notebooks/20-CreateInferenceWrapp
 ### 3. Package for deployment
 
 Before you can bring the model to the shopfloor, an edge package must be created with all of the content necessary for executing the model on an Industrial Edge device. This job is done by notebook [30-CreatePipelinePackage.ipynb](notebooks/30-CreatePipelinePackage.ipynb).
-The notebook [35-CreateDeltaPackage.ipynb](notebooks/35-CreateDeltaPackage.ipynb) helps you to create a smaller Edge Configuration package for a Pipeline update. This is practical if the edge configuration package is large and you want to save time during deploying a small update.
+The notebook [35-CreateDeltaPackage.ipynb](notebooks/35-CreateDeltaPackage.ipynb) helps you to create a smaller Edge Configuration package for a Pipeline update. This is practical if the edge configuration package is large and you want to save time when deploying a small update.
 
 ### 4. Test your packaged pipeline locally in Python
 

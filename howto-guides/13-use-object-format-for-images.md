@@ -58,5 +58,5 @@ AI Inference Server version 1.6 imposes restrictions on the dictionaries returne
 For details, refer to the [Returning results](./06-return-processing-results.md) howto guide.
 
 > ⚠️ Note
-The structure of dictionaries that is received as pipeline input is different from the dictionary
+The structure of the dictionaries received as pipeline input is different from the dictionary
 structure that is required as component output. For details, see the section [Processing Images](./11-process-images.md).

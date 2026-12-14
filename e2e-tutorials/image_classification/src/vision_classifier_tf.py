@@ -40,28 +40,38 @@ def _resolve_model_path() -> Path:
     )
 
 
-model = keras.models.load_model(_resolve_model_path())
-
-# Log GPU visibility at startup so users can filter AIIS logs for "TensorFlow GPU reachable".
-try:
-    gpu_devices = tf.config.list_physical_devices('GPU')
-    if gpu_devices:
-        logger.info(f"TensorFlow GPU reachable: True. Devices: {[gpu.name for gpu in gpu_devices]}")
-    else:
-        logger.info("TensorFlow GPU reachable: False. No GPU devices detected.")
-except Exception as ex:
-    logger.warning(f"TensorFlow GPU check failed: {ex}")
-
 IMAGE_WIDTH = 224
 IMAGE_HEIGHT = 224
 SCALE = 255
+
+# Loading the Keras model may initialize GPU/CUDA resources.
+# Defer this until each worker process is already running.
+model = None
+
+
+def _ensure_model_loaded():
+    global model
+    if model is not None:
+        return
+
+    model = keras.models.load_model(_resolve_model_path())
+
+    # Log GPU visibility so users can filter AIIS logs for "TensorFlow GPU reachable".
+    try:
+        gpu_devices = tf.config.list_physical_devices('GPU')
+        if gpu_devices:
+            logger.info(f"TensorFlow GPU reachable: True. Devices: {[gpu.name for gpu in gpu_devices]}")
+        else:
+            logger.info("TensorFlow GPU reachable: False. No GPU devices detected.")
+    except Exception as ex:
+        logger.warning(f"TensorFlow GPU check failed: {ex}")
 
 
 def predict_from_image(pil_image):
     """
     Takes an image and returns the index and the probability of the predicted class.
     """
-    global IMAGE_WIDTH, IMAGE_HEIGHT, SCALE
+    _ensure_model_loaded()
 
     input_arr = imglib.img_to_array(pil_image)*1/SCALE
     assert input_arr.shape == (IMAGE_HEIGHT, IMAGE_WIDTH, 3), "The input image must contain RGB channels but no alpha."

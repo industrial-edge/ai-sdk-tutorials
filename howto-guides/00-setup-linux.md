@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2025 Siemens AG
 SPDX-License-Identifier: MIT
 -->
 
-# How to setup Linux to run AI SDK
+# How to set up Linux to run AI SDK
 
 ## Setting up Python
 
@@ -16,4 +16,4 @@ sudo apt upgrade -y
 sudo apt install -y zip python-is-python3
 ```
 
-After the installation, you can check the current Python version with `python --version`. The output should show Python version 3.12.x.
+After the installation, you can check the current Python version with `python --version`. The output should show Python version 3.13.x.

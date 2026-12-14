@@ -32,12 +32,12 @@ component.add_python_packages('../packages/my_source_module-0.0.2.tar.gz')
 ```
 
 > **Recommendations and limitations for using source distributions**\
->  Prefer using wheel files instead of source distributions where possible.\
->  Transitive dependencies of a source distribution must be added to the requirements.txt specifying explicitly the version that matches the targeted Python runtime.\
->  Should there be any unidentified dependencies left, AI SDK will raise an error, which will guide you through resolution.
+> Prefer using wheel files instead of source distributions where possible.\
+> Transitive dependencies of a source distribution must be added to the requirements.txt specifying explicitly the version that matches the targeted Python runtime.\
+> Should there be any unidentified dependencies left, AI SDK will raise an error, which will guide you through resolution.
 
 - Using a standard `requirements.txt`\
-  This way, the `component.dependencies` dictionary contains only the dependencies defined in the file. The required wheel files are downloaded while converting the edge configuration package to an edge configuration package using `pip`.
+  This way, the `component.dependencies` dictionary contains only the dependencies defined in the file. The required wheel files are downloaded while building the edge configuration package to an edge configuration package using `pip`.
 
 ```python
 component.set_requirements('./requirements.txt')

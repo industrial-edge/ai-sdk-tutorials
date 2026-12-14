@@ -14,13 +14,13 @@ in `joblib` or `pickle` format
 For the configuration package to transfer these files to the server environment, you must specify them using the `add_resources(base_dir, resources)` method, as shown below:
 
 ```python
-# the method adds 'prediction_model.joblib' from the '../models' directory file to the component
+# the method adds 'prediction_model.joblib' from the '../models' directory to the component
 
 # and the file will be extracted on the server into the component folder under the 'models' directory
 component.add_resources(base_dir="..", resources="models/prediction_model.joblib")
 
 # same way we define a file 'model-config.yml' to bring into the 'config' directory
-component.add_resources(base_dir="..", resources="config/modelconfig.yml")
+component.add_resources(base_dir="..", resources="config/model-config.yml")
 ```
 
 Once the pipeline is imported into the AI Inference Server and the component is installed, the files in the server file system are available in the component directory and can be accessed

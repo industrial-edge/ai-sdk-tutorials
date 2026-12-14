@@ -4,13 +4,13 @@ SPDX-FileCopyrightText: 2025 Siemens AG
 SPDX-License-Identifier: MIT
 -->
 
-# How to setup up a notebook editor
+# How to set up notebook editor
 
-There are many notebook editor and executor software. This guide shows how to set up two of them: Jupyter Lab and Visual Studio Code.
+Many applications can edit and execute notebooks. This guide shows how to set up two of them: Jupyter Lab and Visual Studio Code.
 
 ## Jupyter Lab
 
-It is strongly recommended to create a separated environment for installing and running Jupyter Lab, to avoid version collisions with the dependencies of AI SDK or the project template.
+It is strongly recommended to create a separate environment for installing and running Jupyter Lab, to avoid version collisions with the dependencies of AI SDK or the project template.
 
 First, deactivate the `image_classification` environment. Then create `jupyter_env`, activate it, and install the `jupyterlab` package.
 

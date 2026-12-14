@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 
 # How to process images
 
-The preferred solution to receive images in your Inference Pipeline is to have an installed [Vision Connector](https://support.industry.siemens.com/cs/document/109963116/vision-connector?dti=0&lc=en-WW) and connected to cameras. `Vision Connector` is capable to receive images from the cameras and provides them in 'ImageSet' format for AI Inference Server. This way the images can be received together with their metadata in a standardized format.
+The preferred solution to receive images in your Inference Pipeline is to install [Vision Connector](https://support.industry.siemens.com/cs/document/109963116/vision-connector?dti=0&lc=en-WW) and connect it to cameras. `Vision Connector` is capable of receiving images from the cameras and provides them in 'ImageSet' format for AI Inference Server. This way the images can be received together with their metadata in a standardized format.
 
 ## Using `Vision Connector` with type `ImageSet`
 

@@ -4,7 +4,7 @@ SPDX-FileCopyrightText: 2025 Siemens AG
 SPDX-License-Identifier: MIT
 -->
 
-# How to use `TensorFlow` instead of `TensorFlow Light`
+# How to use `TensorFlow` instead of `TensorFlow Lite`
 
 On IPC427 or newer Edge Devices you can use the full TensorFlow package instead of the TFlite version.
 
@@ -13,7 +13,7 @@ In the [Image Classification](../e2e-tutorials/image_classification/README.md) e
 In the pipeline creation you need to add the TensorFlow related resources
 
 ```python
-# component.add_resources('..', [''src/vision_classifier.py'])
+# component.add_resources('..', ['src/vision_classifier.py'])
 # Use this instead:
 component.add_resources('..', ['src/vision_classifier_tf.py'])
 ```

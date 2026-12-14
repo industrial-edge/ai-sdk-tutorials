@@ -12,11 +12,11 @@ The example demonstrates the three stages of deploying a model to AI Inference S
 - Packaging the model into an Edge Configuration Package
 - Testing the Edge Configuration Package in local Python environment
 
-There are also additional examples that shows how you can create a pipeline that utilizes GPU in AI Inference Server, as well as how you can test it locally if you have GPU access on your machine.
+There are also additional examples that show how to create a pipeline that utilizes GPU in AI Inference Server, as well as how you can test it locally if you have GPU access on your machine.
 
-_Hint: This readme is available both as HTML and Markdown. The HTML version you can use with any browser, even if you have no software with Markdown rendering capabilities installed. We recommend using the Markdown version if you have a notebook editor, as most of these let you navigate the links to the notebooks of the template directly._
+_Hint: This readme is available both as HTML and Markdown. You can view the HTML version in any browser, even if you have no software with Markdown rendering capabilities installed. We recommend using the Markdown version if you have a notebook editor, as most of these let you navigate the links to the notebooks of the template directly._
 
-# Setup environment for running the notebooks
+# Set up the environment for running the notebooks
 
 We assume that Jupyter Lab or another notebook editor is already installed on your machine.
 
@@ -25,19 +25,18 @@ We recommend that you run the notebooks using the `image_classification` ipython
 The following commands show how to set up such an environment on Linux.
 If you are using Windows, please find the minor differences in the comments.
 
-You can choose your preferred Python environment manager to create the separated Python environment.
-We show example for `venv`.
+You can choose your preferred Python environment manager to create the separate Python environment.
+We show an example using `venv`.
 
 ```bash
-# via venv assuming Python 3.12 is installed on path {PYTHON_HOME_3.12}
-{PYTHON_HOME_3.12}/bin/python -m venv {ENV_DIR}/image_classification
+# via venv assuming Python 3.13 is installed on path {PYTHON_HOME_3.13}
+{PYTHON_HOME_3.13}/bin/python -m venv {ENV_DIR}/image_classification
 {ENV_DIR}/image_classification/bin/activate  # on Windows, 'activate.bat' can be found in folder 'Scripts' instead of 'bin'
 
 ```
 
 Once the environment is created and activated you need to install required packages including AI SDK and ipykernel.
 These packages must be installed at the same time for pip's dependency resolution to work correctly.
-
 
 Finally, register an ipykernel for running the notebooks.
 
@@ -59,7 +58,7 @@ The notebook [10-CreateClassificationModel.ipynb](notebooks/10-CreateClassificat
 ### 2. Create an Inference Wrapper
 
 The notebook [20-CreateInferenceWrapper.ipynb](notebooks/20-CreateInferenceWrapper.ipynb) shows you how to create an inference wrapper that serves as an entrypoint to your model. \
-The entrypoint implements and the notebook showcases how to:
+The notebook shows how the entrypoint implements the following tasks:
 
 - use an ImageSet class to deal with standard payloads from Vision Connector Application (VCA)
 - create ImageSet output for the component to enable image visualization on the user interface of AI Inference Server (AI IS)

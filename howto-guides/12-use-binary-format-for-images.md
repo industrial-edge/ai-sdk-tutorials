@@ -13,7 +13,7 @@ The preferred way of transferring images is the `ImageSet` format and ZMQ.  Only
 
 ## `Binary` Input
 
-You need to define a `Binary` type copmonent input
+You need to define a `Binary` type compmonent input
 
 ```python
 # component.add_input('vision_payload', 'String')

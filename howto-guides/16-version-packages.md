@@ -37,7 +37,7 @@ edge_package_path = pipeline.export('../packages', package_id=uuid.uuid4(), vers
 ## Using semantic versioning
 
 AI SDK does not use semantic versioning to auto-increment version numbers.
-If you plan to use semantic versioning for your packages and want to maintaing package ID across different versions of your package, you need to provide a UUID4 compliant package ID explicitly in the `pipeline.export()` method.
+If you plan to use semantic versioning for your packages and want to maintain the package ID across different versions of your package, you need to provide a UUID4 compliant package ID explicitly in the `pipeline.export()` method.
 
 ```python
 edge_package_path = pipeline.export('../packages', package_id='385e930a-063d-44b4-9aa5-d804fa8304a0', version="1.0.2")

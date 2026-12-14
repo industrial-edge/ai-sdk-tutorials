@@ -64,7 +64,7 @@ docker build -t iai-sdk-python-runner .
 3. Build the base Docker image using the [DockerfileBase](https://github.com/industrial-edge/ai-sdk/tree/main/docker) file and tag it as python-vessel-base. This image serves as the foundational environment for subsequent images.
 4. Build the main application Docker image using the default [Dockerfile](https://github.com/industrial-edge/ai-sdk/tree/main/docker) in the current directory and tag it as iai-sdk-python-runner. This image includes the application and its dependencies, ready for deployment or further use.
 
-According to our plans, we will offer a Docker image that is available on `Dockerhub` as an off-the-shelf, ready-to-use solution. Once it is available, we will let you know.
+According to our plans, we will offer a Docker image that is available on `Docker Hub` as an off-the-shelf, ready-to-use solution. Once it is available, we will let you know.
 
 ## Running the Pipeline
 

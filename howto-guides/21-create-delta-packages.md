@@ -18,7 +18,7 @@ Currently AI SDK provides two different methods for generating delta packages:
 
 2. Fine-grained delta package creation
 
-    Let's say you would like to verify that package works on AI Inference Server in a rapid fashion and even introduce a chain of dependency regarding delta packages, while keep the size of the new versions low.
+    Let's say you would like to verify that package works on AI Inference Server in a rapid fashion and even introduce a chain of dependency regarding delta packages, while keeping the size of the new versions low.
     [Fine-grained delta packaging](#fine-grained-delta-packaging) allows you to manually generate a delta package comparing two different versions of edge configuration packages that results in a package that contains solely the changed files (no other source).
 
 !!! info "NOTICE"
@@ -35,7 +35,7 @@ If you wish to change the size threshold for automatic delta package generation,
 
 The delta package will contain all file resources, but no python dependencies. If more than one new version is created of the pipeline and all are valid candidates for a delta package, these subsequently generated pipeline packages will be delta packages if possible, and they will always be compared to the latest base package in the export directory.
 
-The generated delta pipeline's version will be automatically incremented, while its name and package ID remains the same.
+The generated delta pipeline's version will be automatically incremented, while its name and package ID remain the same.
 
 !!! info "NOTICE"
     The default value of `package_type` is `auto`, which means that SDK will create a delta when possible.

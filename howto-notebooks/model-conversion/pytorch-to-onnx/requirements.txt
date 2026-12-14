@@ -5,8 +5,8 @@
 --index-url https://download.pytorch.org/whl/cpu
 --extra-index-url https://pypi.org/simple
 # Direct dependencies
-torch==2.9.1+cpu
-torchvision==0.24.1+cpu
+torch==2.10.0+cpu
+torchvision==0.25.0+cpu
 onnx==1.21.0
 onnxruntime==1.22.1
 numpy==2.4.4
@@ -29,4 +29,4 @@ protobuf==7.34.1
 setuptools==80.9.0
 sympy==1.14.0
 typing-extensions==4.13.2
-Pillow==12.2.0
+Pillow==12.3.0
