@@ -44,6 +44,9 @@ def _ensure_model_loaded():
         logger.warning(f"PyTorch GPU check failed: {ex}")
 
 def calculate_areas(result):
+    if result.masks is None:
+        return []
+
     areas = []
 
     class_ids = result.boxes.cls.int().tolist()
